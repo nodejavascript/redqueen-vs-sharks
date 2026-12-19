@@ -43,7 +43,7 @@ before(async () => {
     env: { ...process.env, PORT: String(PORT), SCORES_FILE: join(dataDir, 'scores.json') },
   });
   await waitForServer();
-  browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+  browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--use-angle=gl', '--ignore-gpu-blocklist'] });
 });
 
 after(async () => {
